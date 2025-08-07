@@ -7,10 +7,11 @@ import "@fontsource/roboto/700.css";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { Roboto } from "next/font/google";
 import { ClientLayout } from "@/layouts/ClientLayout";
-import { AppLocalizationProvider } from "@/providers/AppLocalizationProvider";
 import SettingsStoreProvider from "@/stores/settings.store";
 import { AppQueryProvider } from "@/providers/AppQueryProvider";
 import { AppThemeProvider } from "@/providers/AppThemeProvider";
+import { AppLocaleProvider } from "@/providers/AppLocaleProvider";
+import { getLocale } from "next-intl/server";
 
 const roboto = Roboto({
   weight: ["300", "400", "500", "700"],
@@ -23,24 +24,26 @@ export const metadata: Metadata = {
   title: "Create Next App",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+
   return (
-    <html lang="en" className={roboto.variable}>
+    <html lang={locale} className={roboto.variable}>
       <body>
         <AppRouterCacheProvider>
-          <AppThemeProvider>
-            <AppLocalizationProvider>
+          <AppLocaleProvider>
+            <AppThemeProvider>
               <SettingsStoreProvider>
                 <AppQueryProvider>
                   <ClientLayout>{children}</ClientLayout>
                 </AppQueryProvider>
               </SettingsStoreProvider>
-            </AppLocalizationProvider>
-          </AppThemeProvider>
+            </AppThemeProvider>
+          </AppLocaleProvider>
         </AppRouterCacheProvider>
       </body>
     </html>

@@ -18,8 +18,14 @@ export default defineConfig([
   pluginReact.configs.flat.recommended,
   tanstackQuery.configs["flat/recommended"],
   {
+    extends: ['next'],
     rules: {
-      'react/react-in-jsx-scope': "off"
+      'react/react-in-jsx-scope': "off",
+    },
+    settings: {
+      react: {
+        "version": "detect"
+      }
     }
   },
   {

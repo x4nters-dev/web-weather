@@ -6,6 +6,7 @@ import { dateFormat } from "@/utils/dateFormat.util";
 import { getRandomRgb } from "@/utils/getRandomRgb.util";
 import { toColorString } from "@/utils/toColorString.util";
 import { ChartData } from "chart.js";
+import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 
 type UseForecastChartSeriesProps = {
@@ -13,6 +14,8 @@ type UseForecastChartSeriesProps = {
 }
 
 export function useForecastChartSeries({ forecast }: UseForecastChartSeriesProps): ChartData<"line", Date[] | Float32Array<ArrayBufferLike>> {
+    const t = useTranslations()
+
     return useMemo(() => {
         if (!forecast)
             return {
@@ -26,7 +29,7 @@ export function useForecastChartSeries({ forecast }: UseForecastChartSeriesProps
                 const color = getRandomRgb();
 
                 return {
-                    label: param,
+                    label: t(param),
                     data: values ?? [],
                     borderColor: toColorString(color, 0.7),
                     backgroundColor: toColorString(color, 0.3),

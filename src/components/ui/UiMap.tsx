@@ -9,15 +9,9 @@ type UiMapProps = {
   initialViewState: Partial<MapViewState>;
   layers: (Layer | null)[];
   controller?: boolean;
-  children?: React.ReactNode;
 };
 
-export function UiMap({
-  layers,
-  initialViewState,
-  controller,
-  children,
-}: UiMapProps) {
+export function UiMap({ layers, initialViewState, controller }: UiMapProps) {
   const getTooltip = useCallback((info: PickingInfo<object>) => {
     if (!info.object) return null;
 
@@ -47,7 +41,6 @@ export function UiMap({
       <MapContainer
         mapStyle={"https://tiles.openfreemap.org/styles/positron"}
       />
-      {children}
     </DeckGL>
   );
 }

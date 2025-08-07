@@ -15,12 +15,15 @@ import { statusColor } from "@/constants/statusColors.const";
 import { ParameterStatusEnum } from "@/enums/parameterStatus.enum";
 import { DailyParameterEnum } from "@/enums/dailyParameter.enum";
 import { dailyParametersConfig } from "@/constants/dailyParametersConfig.const";
+import { useTranslations } from "next-intl";
 
 type ForecastTableProps = {
   items: ForecastEntryType<DailyParameterEnum>[];
 };
 
 export function ForecastTable({ items }: ForecastTableProps) {
+  const t = useTranslations();
+
   const tableParameters = useMemo(
     () => Object.values(dailyParametersConfig).filter((p) => p.showInTable),
     []
@@ -29,14 +32,14 @@ export function ForecastTable({ items }: ForecastTableProps) {
   return (
     <TableContainer component={Paper} variant="outlined">
       <Box paddingLeft={2} paddingTop={2}>
-        <Typography variant="overline">forecast</Typography>
+        <Typography variant="overline">{t("forecast")}</Typography>
       </Box>
       <Table>
         <TableHead>
           <TableRow>
             {tableParameters.map((param) => (
               <TableCell key={param.key}>
-                <Typography variant="body2">{param.key}</Typography>
+                <Typography variant="body2">{t(param.key)}</Typography>
               </TableCell>
             ))}
           </TableRow>

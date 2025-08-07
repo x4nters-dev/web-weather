@@ -23,12 +23,14 @@ export default function WeatherMap() {
   }
 
   return (
-    <Box position={"absolute"} sx={{ inset: 0 }}>
-      <UiMap
-        controller
-        layers={layers}
-        initialViewState={initialMapViewState}
-      />
+    <>
+      <Box position={"absolute"} sx={{ inset: 0 }}>
+        <UiMap
+          controller
+          layers={layers}
+          initialViewState={initialMapViewState}
+        />
+      </Box>
       <Box position={"absolute"} left={6} top={74}>
         <UiParametersSwitch
           activeParameters={activeParameters}
@@ -36,6 +38,6 @@ export default function WeatherMap() {
           parameters={dailyParameters}
         />
       </Box>
-    </Box>
+    </>
   );
 }

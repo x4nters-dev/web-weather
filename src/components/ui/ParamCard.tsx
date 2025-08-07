@@ -5,6 +5,7 @@ import { statusColor } from "@/constants/statusColors.const";
 import type { ParameterConfigType } from "@/types/parameterConfig.type";
 import { ParameterStatusEnum } from "@/enums/parameterStatus.enum";
 import { DailyParameterEnum } from "@/enums/dailyParameter.enum";
+import { useTranslations } from "next-intl";
 
 type ParamCardProps = {
   param: ParameterConfigType<DailyParameterEnum>;
@@ -13,6 +14,8 @@ type ParamCardProps = {
 export function ParamCard({ param }: ParamCardProps) {
   const { Icon, details, key, unit, value, valueFormatter, statusGetter } =
     param;
+
+  const t = useTranslations();
 
   return (
     <Card variant="outlined">
@@ -29,7 +32,7 @@ export function ParamCard({ param }: ParamCardProps) {
         />
         <Grid container spacing={1}>
           <Grid size={12}>
-            <Typography variant="overline">{key}</Typography>
+            <Typography variant="overline">{t(key)}</Typography>
           </Grid>
           <Grid container size={12} spacing={1}>
             <Grid>

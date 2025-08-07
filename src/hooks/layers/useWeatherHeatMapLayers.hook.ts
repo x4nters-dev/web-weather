@@ -8,6 +8,10 @@ import { dailyParameters } from "@/constants/dailyParameters.const";
 import { Layer } from "@deck.gl/core";
 import { DailyParameterEnum } from "@/enums/dailyParameter.enum";
 import { ScatterplotLayer } from '@deck.gl/layers';
+import { dailyParametersConfig } from "@/constants/dailyParametersConfig.const";
+import { ParameterStatusEnum } from "@/enums/parameterStatus.enum";
+import { statusColor } from "@/constants/statusColors.const";
+import { hexToRgb } from "@/utils/hexToRgba.util";
 
 type UseWeatherHeatmapLayersProps = {
     activeParameters: string[]
@@ -70,10 +74,15 @@ export function useWeatherHeatmapLayers(props: UseWeatherHeatmapLayersProps) {
                 id: layer.id,
                 data: layer.data,
                 getPosition: d => d.position,
-                getFillColor: d => [100 + d.value, 0, 100 - d.value, 100],
+                getFillColor: d => {
+                    const config = dailyParametersConfig[layer.id as DailyParameterEnum]
+                    const status = config.statusGetter?.(d.value) || ParameterStatusEnum.normal
+
+                    return hexToRgb(statusColor[status])
+                },
                 updateTriggers: {
-                    getPosition: [layer, props.activeParameters],
-                    getFillColor: [layer, props.activeParameters],
+                    getPosition: [layersData, props.activeParameters],
+                    getFillColor: [layersData, props.activeParameters],
                 },
                 getRadius: 16,
                 radiusMinPixels: 5,

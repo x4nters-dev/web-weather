@@ -26,9 +26,9 @@ export const dailyParametersConfig: Record<
         showInTable: true,
         statusGetter: (value) => {
             if (Number(value) < 0) return ParameterStatusEnum.min;
-            if (Number(value) < 15) return ParameterStatusEnum.low;
-            if (Number(value) <= 30) return ParameterStatusEnum.normal;
-            if (Number(value) <= 40) return ParameterStatusEnum.high;
+            if (Number(value) < 10) return ParameterStatusEnum.low;
+            if (Number(value) <= 25) return ParameterStatusEnum.normal;
+            if (Number(value) <= 35) return ParameterStatusEnum.high;
             return ParameterStatusEnum.max;
         },
         valueFormatter: value => Number(value).toFixed(0),
@@ -42,10 +42,10 @@ export const dailyParametersConfig: Record<
         wide: false,
         showInTable: true,
         statusGetter: (value) => {
-            if (Number(value) < 0) return ParameterStatusEnum.min;
-            if (Number(value) < 15) return ParameterStatusEnum.low;
-            if (Number(value) <= 30) return ParameterStatusEnum.normal;
-            if (Number(value) <= 40) return ParameterStatusEnum.high;
+            if (Number(value) < -10) return ParameterStatusEnum.min;
+            if (Number(value) < 5) return ParameterStatusEnum.low;
+            if (Number(value) <= 15) return ParameterStatusEnum.normal;
+            if (Number(value) <= 25) return ParameterStatusEnum.high;
             return ParameterStatusEnum.max;
         },
         valueFormatter: value => Number(value).toFixed(0),
@@ -60,9 +60,9 @@ export const dailyParametersConfig: Record<
         showInTable: false,
         statusGetter: (value) => {
             if (Number(value) === 0) return ParameterStatusEnum.min;
-            if (Number(value) < 5) return ParameterStatusEnum.low;
-            if (Number(value) < 30) return ParameterStatusEnum.normal;
-            if (Number(value) < 100) return ParameterStatusEnum.high;
+            if (Number(value) < 2) return ParameterStatusEnum.low;
+            if (Number(value) < 10) return ParameterStatusEnum.normal;
+            if (Number(value) < 30) return ParameterStatusEnum.high;
             return ParameterStatusEnum.max;
         },
         valueFormatter: value => Number(value).toFixed(0),
@@ -76,9 +76,9 @@ export const dailyParametersConfig: Record<
         wide: false,
         showInTable: false,
         statusGetter: (value) => {
-            if (Number(value) < 0) return ParameterStatusEnum.min;
+            if (Number(value) < 1) return ParameterStatusEnum.min;
             if (Number(value) < 5) return ParameterStatusEnum.low;
-            if (Number(value) < 20) return ParameterStatusEnum.normal;
+            if (Number(value) < 15) return ParameterStatusEnum.normal;
             if (Number(value) < 30) return ParameterStatusEnum.high;
             return ParameterStatusEnum.max;
         },
@@ -91,12 +91,12 @@ export const dailyParametersConfig: Record<
         Icon: UmbrellaOutlined,
         key: DailyParameterEnum.precipitation_sum,
         wide: false,
-        showInTable: false,
+        showInTable: true,
         statusGetter: (value) => {
             if (Number(value) === 0) return ParameterStatusEnum.min;
-            if (Number(value) < 5) return ParameterStatusEnum.low;
-            if (Number(value) < 30) return ParameterStatusEnum.normal;
-            if (Number(value) < 100) return ParameterStatusEnum.high;
+            if (Number(value) < 3) return ParameterStatusEnum.low;
+            if (Number(value) < 8) return ParameterStatusEnum.normal;
+            if (Number(value) < 16) return ParameterStatusEnum.high;
             return ParameterStatusEnum.max;
         },
         valueFormatter: value => Number(value).toFixed(0),
@@ -112,8 +112,8 @@ export const dailyParametersConfig: Record<
         statusGetter: (value) => {
             if (Number(value) === 1) return ParameterStatusEnum.min;
             if (Number(value) < 10) return ParameterStatusEnum.low;
-            if (Number(value) < 15) return ParameterStatusEnum.normal;
-            if (Number(value) < 20) return ParameterStatusEnum.high;
+            if (Number(value) < 25) return ParameterStatusEnum.normal;
+            if (Number(value) < 50) return ParameterStatusEnum.high;
             return ParameterStatusEnum.max;
         },
         valueFormatter: value => Number(value).toFixed(0),
@@ -125,7 +125,7 @@ export const dailyParametersConfig: Record<
         Icon: SpeedTwoTone,
         key: DailyParameterEnum.wind_speed_10m_max,
         wide: false,
-        showInTable: false,
+        showInTable: true,
         statusGetter: (value) => {
             if (Number(value) < 1) return ParameterStatusEnum.min;
             if (Number(value) < 5) return ParameterStatusEnum.low;

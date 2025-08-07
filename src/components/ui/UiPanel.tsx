@@ -15,7 +15,8 @@ export function UiPanel(props: UiPanelProps) {
         backgroundColor: "transparent",
         backdropFilter: "blur(20px)",
         border: "1px solid",
-        borderColor: theme.palette.grey[400],
+        borderColor: theme.palette.grey[300],
+        borderRadius: 1,
         paddingY: 1,
         paddingX: 2,
       }}
