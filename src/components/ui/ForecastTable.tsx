@@ -39,7 +39,9 @@ export function ForecastTable({ items }: ForecastTableProps) {
           <TableRow>
             {tableParameters.map((param) => (
               <TableCell key={param.key}>
-                <Typography variant="body2">{t(param.key)}</Typography>
+                <Typography variant="body2">
+                  {t(param.key)} {param.unit ? `[${param.unit}]` : ""}
+                </Typography>
               </TableCell>
             ))}
           </TableRow>
