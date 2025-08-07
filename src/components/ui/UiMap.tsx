@@ -1,4 +1,5 @@
 import { dailyParametersConfig } from "@/constants/dailyParametersConfig.const";
+import { mapStyleUrl } from "@/constants/mapStyleUrl.const";
 import { DailyParameterEnum } from "@/enums/dailyParameter.enum";
 import type { Layer, MapViewState, PickingInfo } from "@deck.gl/core";
 import { DeckGL } from "@deck.gl/react";
@@ -38,9 +39,7 @@ export function UiMap({ layers, initialViewState, controller }: UiMapProps) {
       initialViewState={initialViewState}
       getTooltip={getTooltip}
     >
-      <MapContainer
-        mapStyle={"https://tiles.openfreemap.org/styles/positron"}
-      />
+      <MapContainer mapStyle={mapStyleUrl} />
     </DeckGL>
   );
 }

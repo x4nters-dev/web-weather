@@ -7,7 +7,6 @@ import "@fontsource/roboto/700.css";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { Roboto } from "next/font/google";
 import { ClientLayout } from "@/layouts/ClientLayout";
-import SettingsStoreProvider from "@/stores/settings.store";
 import { AppQueryProvider } from "@/providers/AppQueryProvider";
 import { AppThemeProvider } from "@/providers/AppThemeProvider";
 import { AppLocaleProvider } from "@/providers/AppLocaleProvider";
@@ -37,11 +36,9 @@ export default async function RootLayout({
         <AppRouterCacheProvider>
           <AppLocaleProvider>
             <AppThemeProvider>
-              <SettingsStoreProvider>
-                <AppQueryProvider>
-                  <ClientLayout>{children}</ClientLayout>
-                </AppQueryProvider>
-              </SettingsStoreProvider>
+              <AppQueryProvider>
+                <ClientLayout>{children}</ClientLayout>
+              </AppQueryProvider>
             </AppThemeProvider>
           </AppLocaleProvider>
         </AppRouterCacheProvider>

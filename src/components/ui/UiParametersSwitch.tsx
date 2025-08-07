@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import { UiPanel } from "./UiPanel";
 import { Checkbox, FormControlLabel, Typography } from "@mui/material";
+import { UiPanel } from "./UiPanel";
 
 type UiParametersSwitchProps = {
   parameters: string[];

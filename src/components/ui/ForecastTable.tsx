@@ -1,5 +1,6 @@
 import {
   Box,
+  Grid,
   Paper,
   Table,
   TableBody,
@@ -30,49 +31,51 @@ export function ForecastTable({ items }: ForecastTableProps) {
   );
 
   return (
-    <TableContainer component={Paper} variant="outlined">
-      <Box paddingLeft={2} paddingTop={2}>
-        <Typography variant="overline">{t("forecast")}</Typography>
-      </Box>
-      <Table>
-        <TableHead>
-          <TableRow>
-            {tableParameters.map((param) => (
-              <TableCell key={param.key}>
-                <Typography variant="body2">
-                  {t(param.key)} {param.unit ? `[${param.unit}]` : ""}
-                </Typography>
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {items.map((item) => (
-            <TableRow key={String(item.id)}>
+    <Grid size={12}>
+      <TableContainer component={Paper} variant="outlined">
+        <Box paddingLeft={2} paddingTop={2}>
+          <Typography variant="overline">{t("forecast")}</Typography>
+        </Box>
+        <Table>
+          <TableHead>
+            <TableRow>
               {tableParameters.map((param) => (
                 <TableCell key={param.key}>
-                  <Box display={"flex"} alignItems={"center"} gap={1}>
-                    <param.Icon
-                      sx={{
-                        color:
-                          statusColor[
-                            param.statusGetter?.(item[param.key]) ??
-                              ParameterStatusEnum.normal
-                          ],
-                        opacity: 0.5,
-                      }}
-                    />
-                    <Typography variant="body2">
-                      {param.valueFormatter?.(item[param.key]) ??
-                        String(item[param.key])}
-                    </Typography>
-                  </Box>
+                  <Typography variant="body2">
+                    {t(param.key)} {param.unit ? `[${param.unit}]` : ""}
+                  </Typography>
                 </TableCell>
               ))}
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+          </TableHead>
+          <TableBody>
+            {items.map((item) => (
+              <TableRow key={String(item.id)}>
+                {tableParameters.map((param) => (
+                  <TableCell key={param.key}>
+                    <Box display={"flex"} alignItems={"center"} gap={1}>
+                      <param.Icon
+                        sx={{
+                          color:
+                            statusColor[
+                              param.statusGetter?.(item[param.key]) ??
+                                ParameterStatusEnum.normal
+                            ],
+                          opacity: 0.5,
+                        }}
+                      />
+                      <Typography variant="body2">
+                        {param.valueFormatter?.(item[param.key]) ??
+                          String(item[param.key])}
+                      </Typography>
+                    </Box>
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </Grid>
   );
 }

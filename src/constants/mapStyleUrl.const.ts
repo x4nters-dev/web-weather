@@ -1,0 +1,1 @@
+export const mapStyleUrl = "https://tiles.openfreemap.org/styles/positron"

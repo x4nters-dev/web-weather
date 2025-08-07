@@ -2,8 +2,6 @@
 
 import { useMemo } from "react";
 import { generateForecastGrid } from "@/utils/generateForecastGrid.util";
-import { useGeolocation } from "../useGeolocation";
-import { useGridForecastQuery } from "../queries/useGridForecastQuery.type";
 import { dailyParameters } from "@/constants/dailyParameters.const";
 import { Layer } from "@deck.gl/core";
 import { DailyParameterEnum } from "@/enums/dailyParameter.enum";
@@ -12,6 +10,8 @@ import { dailyParametersConfig } from "@/constants/dailyParametersConfig.const";
 import { ParameterStatusEnum } from "@/enums/parameterStatus.enum";
 import { statusColor } from "@/constants/statusColors.const";
 import { hexToRgb } from "@/utils/hexToRgba.util";
+import { useGridForecastQuery } from "../queries/useGridForecastQuery.type";
+import { useGeolocation } from "../useGeolocation";
 
 type UseWeatherHeatmapLayersProps = {
     activeParameters: string[]
