@@ -1,11 +1,4 @@
-import dynamic from "next/dynamic";
-
-const ForecastChart = dynamic(
-  () => import("@/components/containers/ForecastChart"),
-  {
-    ssr: false,
-  }
-);
+import { ForecastChart } from "@/components/containers/ForecastChart";
 
 export default function ChartPage() {
   return <ForecastChart />;
