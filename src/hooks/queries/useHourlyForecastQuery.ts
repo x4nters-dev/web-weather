@@ -10,7 +10,7 @@ export function useHourlyForecastQuery() {
     return useQuery({
         queryKey: ['forecast', 'hourly', coords?.longitude, coords?.latitude],
         queryFn: async () => {
-            const response = await fetchHourlyForecast({ latitude: coords!.latitude, longitude: coords!.longitude })
+            const response = await fetchHourlyForecast({ latitude: coords!.latitude, longitude: coords!.longitude, forecastDays: 14 })
 
             return parseForcastResponse({
                 mode: 'hourly',
@@ -21,5 +21,6 @@ export function useHourlyForecastQuery() {
         enabled: Boolean(coords?.latitude && coords?.longitude),
         retry: false,
         refetchOnWindowFocus: false,
+        refetchInterval: false,
     })
 }

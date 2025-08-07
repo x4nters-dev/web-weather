@@ -13,7 +13,7 @@ import { dailyParametersConfig } from "@/constants/dailyParametersConfig.const";
 const preSize = { xs: 12, md: 8 };
 const cardSize = { xs: 12, sm: 6, md: 4 };
 
-export function Dashboard() {
+export default function Dashboard() {
   const forecastQuery = useDailyForecastQuery();
 
   const items = useMemo(() => {

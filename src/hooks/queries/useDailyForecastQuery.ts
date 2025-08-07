@@ -10,7 +10,7 @@ export function useDailyForecastQuery() {
     return useQuery({
         queryKey: ['forecast', 'daily', coords?.longitude, coords?.latitude],
         queryFn: async () => {
-            const response = await fetchDailyForecast({ latitude: coords!.latitude, longitude: coords!.longitude })
+            const response = await fetchDailyForecast({ latitude: coords!.latitude, longitude: coords!.longitude, forecastDays: 14 })
 
             return parseForcastResponse({
                 mode: 'daily',
@@ -21,5 +21,6 @@ export function useDailyForecastQuery() {
         enabled: Boolean(coords?.latitude && coords?.longitude),
         retry: false,
         refetchOnWindowFocus: false,
+        refetchInterval: false,
     })
 }

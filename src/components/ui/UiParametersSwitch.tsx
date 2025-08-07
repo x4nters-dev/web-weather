@@ -1,11 +1,10 @@
-import { Dispatch, SetStateAction } from "react";
 import { UiPanel } from "./UiPanel";
-import { FormControlLabel, Radio, Typography } from "@mui/material";
+import { Checkbox, FormControlLabel, Typography } from "@mui/material";
 
 type UiParametersSwitchProps = {
   parameters: string[];
-  activeParameter: string;
-  setActiveParameter: Dispatch<SetStateAction<string>>;
+  activeParameters: string[];
+  onParameterChecked: (parameter: string, checked: boolean) => void;
 };
 
 export function UiParametersSwitch(props: UiParametersSwitchProps) {
@@ -15,10 +14,10 @@ export function UiParametersSwitch(props: UiParametersSwitchProps) {
       {props.parameters.map((param) => (
         <FormControlLabel
           key={param}
-          control={<Radio size="small" />}
+          control={<Checkbox size="small" />}
           label={param}
-          checked={props.activeParameter === param}
-          onChange={() => props.setActiveParameter(param)}
+          checked={props.activeParameters.includes(param)}
+          onChange={(_, checked) => props.onParameterChecked(param, checked)}
         />
       ))}
     </UiPanel>

@@ -8,14 +8,19 @@ import { useMemo, useState } from "react";
 import { UiParametersSwitch } from "../ui/UiParametersSwitch";
 import { dailyParameters } from "@/constants/dailyParameters.const";
 
-export function WeatherMap() {
+export default function WeatherMap() {
   const { initialMapViewState } = useInitialMapViewState();
-  const [activeParameter, setActiveParameter] = useState<string>("");
-  const heatmapLayer = useWeatherHeatmapLayers({
-    activeParameter,
+  const [activeParameters, setActiveParameters] = useState<string[]>([]);
+  const heatmapLayers = useWeatherHeatmapLayers({
+    activeParameters,
   });
 
-  const layers = useMemo(() => [heatmapLayer], [heatmapLayer]);
+  const layers = useMemo(() => [...heatmapLayers], [heatmapLayers]);
+
+  function onParameterChecked(parameter: string, checked: boolean): void {
+    if (checked) setActiveParameters((prev) => [...prev, parameter]);
+    else setActiveParameters((prev) => prev.filter((p) => p !== parameter));
+  }
 
   return (
     <Box position={"absolute"} sx={{ inset: 0 }}>
@@ -24,10 +29,10 @@ export function WeatherMap() {
         layers={layers}
         initialViewState={initialMapViewState}
       />
-      <Box position={"absolute"} left={10} top={100}>
+      <Box position={"absolute"} left={6} top={74}>
         <UiParametersSwitch
-          activeParameter={activeParameter}
-          setActiveParameter={setActiveParameter}
+          activeParameters={activeParameters}
+          onParameterChecked={onParameterChecked}
           parameters={dailyParameters}
         />
       </Box>

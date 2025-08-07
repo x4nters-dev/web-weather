@@ -5,11 +5,12 @@ import { generateForecastGrid } from "@/utils/generateForecastGrid.util";
 import { useGeolocation } from "../useGeolocation";
 import { useGridForecastQuery } from "../queries/useGridForecastQuery.type";
 import { dailyParameters } from "@/constants/dailyParameters.const";
+import { Layer } from "@deck.gl/core";
 import { DailyParameterEnum } from "@/enums/dailyParameter.enum";
 import { ScatterplotLayer } from '@deck.gl/layers';
 
 type UseWeatherHeatmapLayersProps = {
-    activeParameter: string
+    activeParameters: string[]
 }
 
 export function useWeatherHeatmapLayers(props: UseWeatherHeatmapLayersProps) {
@@ -34,7 +35,7 @@ export function useWeatherHeatmapLayers(props: UseWeatherHeatmapLayersProps) {
     const layersData = useMemo(() => {
         if (!dailyParameters) return {}
 
-        const result: Record<string, { id: string, data: { position: [number, number], value: number }[] }> = {}
+        const result: Record<string, { id: string, data: { position: [number, number], value: number, param: string }[] }> = {}
 
         for (const param of dailyParameters) {
             result[param] = { id: param, data: [] }
@@ -52,7 +53,8 @@ export function useWeatherHeatmapLayers(props: UseWeatherHeatmapLayersProps) {
 
                 result[param].data.push({
                     position: [cell.longitude, cell.latitude],
-                    value: Number(forecast[param]![0])
+                    value: Number(forecast[param]![0]),
+                    param,
                 })
             }
         }
@@ -61,23 +63,26 @@ export function useWeatherHeatmapLayers(props: UseWeatherHeatmapLayersProps) {
     }, [gridForecastQuery])
 
     return useMemo(() => {
-        const layer = layersData?.[props.activeParameter]
+        const layers: Layer[] = []
 
-        if (!layer) return null
+        for (const layer of Object.values(layersData)) {
+            layers.push(new ScatterplotLayer({
+                id: layer.id,
+                data: layer.data,
+                getPosition: d => d.position,
+                getFillColor: d => [100 + d.value, 0, 100 - d.value, 100],
+                updateTriggers: {
+                    getPosition: [layer, props.activeParameters],
+                    getFillColor: [layer, props.activeParameters],
+                },
+                getRadius: 16,
+                radiusMinPixels: 5,
+                radiusUnits: 'pixels',
+                pickable: true,
+                visible: props.activeParameters.includes(layer.id),
+            }))
+        }
 
-        return new ScatterplotLayer({
-            id: layer.id,
-            data: layer.data,
-            getPosition: d => d.position,
-            getFillColor: d => d.value,
-            updateTriggers: {
-                getPosition: [layer, props.activeParameter],
-                getFillColor: [layer, props.activeParameter],
-            },
-            getRadius: 16,
-            radiusMinPixels: 5,
-            radiusUnits: 'pixels',
-            pickable: true,
-        })
-    }, [layersData, props.activeParameter])
+        return layers
+    }, [layersData, props.activeParameters])
 }

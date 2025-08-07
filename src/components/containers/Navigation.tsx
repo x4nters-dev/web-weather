@@ -13,7 +13,7 @@ import { navigationItems } from "@/constants/navigationItems.const";
 import type { NavigationItemType } from "@/types/navigationItem.type";
 import { useGeolocation } from "@/hooks/useGeolocation";
 
-export function Navigation() {
+export default function Navigation() {
   const theme = useTheme();
   const pathName = usePathname();
   const router = useRouter();

@@ -19,11 +19,14 @@ export function UiMap({
   children,
 }: UiMapProps) {
   const getTooltip = useCallback((info: PickingInfo<object>) => {
-    if (!info.object || !info.layer?.id) return null;
+    if (!info.object) return null;
 
-    const param = info.layer?.id as DailyParameterEnum;
+    const param = (info.object as { param: string }).param;
+    if (!param) return null;
+
     const value = (info.object as { value: number })?.value;
-    const { unit, valueFormatter } = dailyParametersConfig[param];
+    const { unit, valueFormatter } =
+      dailyParametersConfig[param as DailyParameterEnum];
 
     return `${param}: ${valueFormatter?.(value) ?? value} ${unit}`;
   }, []);
